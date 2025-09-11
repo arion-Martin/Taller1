@@ -173,20 +173,18 @@ namespace UI{
             pause();
         }
     }  
-    static void notasMenu(Storage& st) {
+  static void notasMenu(Storage& st) {
         while (true) {
             std::cout << "\n=== Manejo de Notas ===\n"
-                << "1) Registrar nota de alumno en curso\n"
+                << "1) Registrar nota a alumno en curso\n"
                 << "0) Volver\n";
             int op = readInt("Opcion: ", 0, 1);
             if (op == 0) return;
             int id = readInt("ID alumno: ", 1, 1'000'000'000);
             std::string code = readLine("Codigo de curso: ");
-            float grade = readFloat("Nota (0.0 - 100.0): ", 0.f, 100.f);
-            if (op == 1) {
-                if (st.recordGrade(id, code, grade)) std::cout << "Nota registrada.\n";
-                else std::cout << "No se pudo registrar (inscripcion inexistente o nota invalida).\n";
-            }
+            float grade = readFloat("Nota (1.0 a 7.0): ", 1.0f, 7.0f);
+            if (Logic::addGrade(st, id, code, grade)) std::cout << "Nota registrada.\n";
+            else std::cout << "No se pudo registrar (inscripcion inexistente o nota invalida).\n";
             pause();
         }
     }

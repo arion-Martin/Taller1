@@ -14,7 +14,7 @@ static bool contains_ci(const std::string& hay, const std::string& needle ){
     for( size_t i = 0; i+n<h; ++i){
         bool ok = true;
         for( size_t j = 0; j <n; ++j){
-            if(std::tolower((unsigned char) hay[i + j]) != std::tolower((unsigned char ) needle[j])) { ok = false; break}
+            if(std::tolower((unsigned char) hay[i + j]) != std::tolower((unsigned char ) needle[j])) { ok = false; break;}
         }
         if(ok) return true;
 
@@ -22,9 +22,9 @@ static bool contains_ci(const std::string& hay, const std::string& needle ){
     return false;
 }
 //----Alumnos----
-bool storage::addStudent(const Studen& s) {
-    if(findStudentById(s.id))retur false;
-    student.push_back(s);
+bool Storage::addStudent(const Student& s) {
+    if (findStudentById(s.id)) return false;
+    students.push_back(s);
     return true;
 }
 Student* Storage::findStudentById(int id){
@@ -33,7 +33,7 @@ Student* Storage::findStudentById(int id){
 bool Storage::removeStudentById(int id){
     //borra inscripciones del alumno
     enrollments.remove_all([&](const Enrollment& e) { return e.key.studentId == id;});
-    return student.remove_if([&] (const Student& s) {return s.id == id;});
+    return students.remove_if([&] (const Student& s) {return s.id == id;});
 }
 //----Cursos----
 bool Storage::addCourse(const Course& c){
@@ -45,7 +45,7 @@ Course* Storage::findCourseByCode(const std::string& code){
     return courses.find_if([&](const Course& c) {return iequals(c.code, code);});
 }
 Course* Storage::findCourseByName(const std::string& name){
-    return courses.find_if([&](const Course& c) { return contain_ci(c.name, name);});
+    return courses.find_if([&](const Course& c) { return contains_ci(c.name, name);});
 
 }
 bool Storage::removeCourseByCode(const std::string& code){
@@ -56,7 +56,7 @@ bool Storage::removeCourseByCode(const std::string& code){
 //----Inscripciones----
 Enrollment* Storage::findEnrollment(int studentId, const std::string& courseCode){
     return enrollments.find_if([&](const Enrollment& e) { 
-        return e.key.studentId == studentId && iquals(e.key.courseCode, courseCode);});
+        return e.key.studentId == studentId && iequals(e.key.courseCode, courseCode);});
 }
 int Storage::countEnrolledInCourse(const std::string& courseCode) const {
     int cnt = 0;
@@ -64,23 +64,25 @@ int Storage::countEnrolledInCourse(const std::string& courseCode) const {
         if (iequals(nd->data.key.courseCode, courseCode)) ++cnt;
     return cnt;
 }
-bool Storage::enroll(int studentId, const std::string& courseCode){
-    //Validaciones: alumno/cursos existen
-    if(!findStudentById(studentId)) return false;
-    Course * c = findCourseByCode(courseCode);
+bool Storage::enroll(int studentId, const std::string& courseCode) {
+    // Validaciones: alumno/cursos existen
+    if (!findStudentById(studentId)) return false;
+    Course* c = findCourseByCode(courseCode);
     if (!c) return false;
-    //Ya inscrito
-    if(findEnrollment(studentId, courseCode)) return false;
-    //Cupo
-    if(c->maxStudents >0 && countEnrolledInCourse(courseCode) >= c->maxStudents) return false;
+    // Ya inscrito?
+    if (findEnrollment(studentId, courseCode)) return false;
+    // Cupo
+    if (c->maxStudents > 0 && countEnrolledInCourse(courseCode) >= c->maxStudents) return false;
+
     Enrollment e;
     e.key.studentId = studentId;
-    e.key.coutseCode = courseCode;
+    e.key.courseCode = courseCode;
     enrollments.push_back(e);
     return true;
 }
-bool Storage::unenroll(int studentId, const std::string& courseCode){
-    return enrrollments.remove_if([&](const Enrollment& e){
+
+bool Storage::unenroll(int studentId, const std::string& courseCode) {
+    return enrollments.remove_if([&](const Enrollment& e) {
         return e.key.studentId == studentId && iequals(e.key.courseCode, courseCode);
-    });
+        });
 }
