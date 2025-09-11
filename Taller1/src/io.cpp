@@ -104,6 +104,75 @@ namespace UI{
             pause();
         }
     }
+    static void cursosMenu(Storage& st) {
+        while (true) {
+            std::cout << "\n=== Manejo de Cursos ===\n"
+                << "1) Agregar curso\n"
+                << "2) Buscar curso por codigo\n"
+                << "3) Buscar cursos por nombre (lista todo lo que coincida)\n"
+                << "4) Eliminar curso por codigo\n"
+                << "0) Volver\n";
+            int op = readInt("Opcion: ", 0, 4);
+            if (op == 0) return;
+            if (op == 1) {
+                Course c;
+                c.code = readLine("Codigo (string unico): ");
+                c.name = readLine("Nombre: ");
+                c.professor = readLine("Profesor: ");
+                c.maxStudents = readInt("Cupo maximo (entero positivo): ", 1, 1'000'000'000);
+                c.credits = readInt("Creditos (entero positivo): ", 1, 1'000'000'000);
+                if (st.addCourse(c)) std::cout << "Curso agregado.\n";
+                else std::cout << "No se pudo agregar (codigo ya existe).\n";
+            }
+            else if (op == 2) {
+                auto code = readLine("Codigo: ");
+                if (auto* c = st.findCourseByCode(code)) {
+                    std::cout << c->code << " | " << c->name << " | Prof: " << c->professor
+                        << " | Cupo: " << c->maxStudents << " | Cred: " << c->credits << "\n";
+                }
+                else std::cout << "No encontrado.\n";
+            }
+            else if (op == 3) {
+                auto q = readLine("Texto de nombre: ");
+                bool any = false;
+                for (auto nd = st.courses.begin(); nd; nd = nd->next) {
+                    auto& c = nd->data;
+                    if (c.name.find(q) != std::string::npos) {
+                        any = true;
+                        std::cout << c.code << " | " << c.name << " | Prof: " << c.professor << "\n";
+                    }
+                }
+                if (!any) std::cout << "Sin coincidencias.\n";
+            }
+            else if (op == 4) {
+                auto code = readLine("Codigo a eliminar: ");
+                if (st.removeCourseByCode(code)) std::cout << "Eliminado.\n";
+                else std::cout << "No existe.\n";
+            }
+            pause();
+        }
+    }
+    static void inscripcionesMenu(Storage& st) {
+        while (true) {
+            std::cout << "\n=== Manejo de Inscripciones ===\n"
+                << "1) Inscribir alumno en curso\n"
+                << "2) Eliminar alumno de curso\n"
+                << "0) Volver\n";
+            int op = readInt("Opcion: ", 0, 2);
+            if (op == 0) return;
+            int id = readInt("ID alumno: ", 1, 1'000'000'000);
+            std::string code = readLine("Codigo de curso: ");
+            if (op == 1) {
+                if (st.enroll(id, code)) std::cout << "Inscrito.\n";
+                else std::cout << "No se pudo inscribir (no existe, ya inscrito o sin cupo).\n";
+            }
+            else if (op == 2) {
+                if (st.unenroll(id, code)) std::cout << "Inscripcion eliminada.\n";
+                else std::cout << "No existia inscripcion.\n";
+            }
+            pause();
+        }
+    }      
 
 
 }
