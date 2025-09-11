@@ -27,3 +27,20 @@ bool storage::addStudent(const Studen& s) {
     student.push_back(s);
     return true;
 }
+Student* Storage::findStudentById(int id){
+    return students.find_if([&](const Student& x) { return x.id;});    
+}
+bool Storage::removeStudentById(int id){
+    //borra inscripciones del alumno
+    enrollments.remove_all([&](const Enrollment& e) { return e.key.studentId == id;});
+    return student.remove_if([&] (const Student& s) {return s.id == id;});
+}
+//----Cursos----
+bool Storage::addCourse(const Course& c){
+    if (findCourseByCode(c.code)) return false;
+    courses.push_back(c);
+    return true;
+}
+Course* Storage::findCourseByCode(const std::stting& code){
+    
+}
