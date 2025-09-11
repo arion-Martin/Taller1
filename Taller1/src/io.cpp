@@ -172,7 +172,79 @@ namespace UI{
             }
             pause();
         }
-    }      
+    }  
+    static void notasMenu(Storage& st) {
+        while (true) {
+            std::cout << "\n=== Manejo de Notas ===\n"
+                << "1) Registrar nota de alumno en curso\n"
+                << "0) Volver\n";
+            int op = readInt("Opcion: ", 0, 1);
+            if (op == 0) return;
+            int id = readInt("ID alumno: ", 1, 1'000'000'000);
+            std::string code = readLine("Codigo de curso: ");
+            float grade = readFloat("Nota (0.0 - 100.0): ", 0.f, 100.f);
+            if (op == 1) {
+                if (st.recordGrade(id, code, grade)) std::cout << "Nota registrada.\n";
+                else std::cout << "No se pudo registrar (inscripcion inexistente o nota invalida).\n";
+            }
+            pause();
+        }
+    }
+    static void reportesMenu(Storage& st) {
+        while (true) {
+            std::cout << "\n=== Consultas y Reportes ===\n"
+                << "1) Listar alumnos por carrera\n"
+                << "2) Listar cursos de un alumno\n"
+                << "3) Promedio de un alumno en un curso\n"
+                << "4) Promedio general de un alumno\n"
+                << "0) Volver\n";
+            int op = readInt("Opcion: ", 0, 4);
+            if (op == 0) return;
+
+            if (op == 1) {
+                auto car = readLine("Carrera: ");
+                Logic::listStudentsByCareer(st, car);
+            }
+            else if (op == 2) {
+                int id = readInt("ID alumno: ", 1, 1'000'000'000);
+                Logic::listCoursesOfStudent(st, id);
+            }
+            else if (op == 3) {
+                int id = readInt("ID alumno: ", 1, 1'000'000'000);
+                auto code = readLine("Codigo de curso: ");
+                float avg;
+                if (Logic::averageOfStudentInCourse(st, id, code, avg))
+                    std::cout << "Promedio: " << std::fixed << std::setprecision(2) << avg << "\n";
+                else std::cout << "No hay notas o no existe la inscripcion.\n";
+            }
+            else if (op == 4) {
+                int id = readInt("ID alumno: ", 1, 1'000'000'000);
+                float avg;
+                if (Logic::overallAverageOfStudent(st, id, avg))
+                    std::cout << "Promedio general: " << std::fixed << std::setprecision(2) << avg << "\n";
+                else std::cout << "No hay notas registradas.\n";
+            }
+            pause();
+        }
+    }
+    void  Menu(Storage& st){
+        while(true){
+            std::cout << "\n=== Menu Principal ===\n"
+                << "1) Manejo de Alumnos\n"
+                << "2) Manejo de Cursos\n"
+                << "3) Manejo de Inscripciones\n"
+                << "4) Manejo de Notas\n"
+                << "5) Consultas y Reportes\n"
+                << "0) Salir\n";
+            int op = readInt("Opcion: ", 0, 5);
+            if(op == 0) break;
+            else if(op == 1) alumnosMenu(st);
+            else if(op == 2) cursosMenu(st);
+            else if(op == 3) inscripcionesMenu(st);
+            else if(op == 4) notasMenu(st);
+            else if(op == 5) reportesMenu(st);
+        }
+    }
 
 
-}
+}//namespace UI

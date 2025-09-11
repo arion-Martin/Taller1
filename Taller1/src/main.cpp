@@ -1,8 +1,8 @@
 #include "storage.hpp"
-#include "io.hpp" 
-int main(){
-    std::cout<<"Este es un mensaje nuevo";
+#include "io.hpp"
+
+int main() {
     Storage storage;
-    Ui::menu(storage);
+    UI::menu(storage);
     return 0;
 }

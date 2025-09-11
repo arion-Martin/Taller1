@@ -41,7 +41,7 @@ bool Storage::addCourse(const Course& c){
     courses.push_back(c);
     return true;
 }
-Course* Storage::findCourseByCode(const std::stting& code){
+Course* Storage::findCourseByCode(const std::string& code){
     return courses.find_if([&](const Course& c) {return iequals(c.code, code);});
 }
 Course* Storage::findCourseByName(const std::string& name){
@@ -54,20 +54,20 @@ bool Storage::removeCourseByCode(const std::string& code){
     return courses.remove_if([&](const Course& c) { return iequals(c.code, code);});
 }
 //----Inscripciones----
-Enrollement* Storage::findEnrollment(int studentId, const std::string& courseCode){
+Enrollment* Storage::findEnrollment(int studentId, const std::string& courseCode){
     return enrollments.find_if([&](const Enrollment& e) { 
         return e.key.studentId == studentId && iquals(e.key.courseCode, courseCode);});
 }
-int Storage::countEnrollendIncourse(const std::string& courseCode) const{
+int Storage::countEnrolledInCourse(const std::string& courseCode) const {
     int cnt = 0;
-    for (auto nd = enrollments.begin(); nd; nd = nd ->next)
-        if(iequals(nd->data.key.coutseCode, courseCode)) ++cnt;
+    for (auto nd = enrollments.begin(); nd; nd = nd->next)
+        if (iequals(nd->data.key.courseCode, courseCode)) ++cnt;
     return cnt;
 }
 bool Storage::enroll(int studentId, const std::string& courseCode){
     //Validaciones: alumno/cursos existen
-    if(!findeStudentByiId(studentId)) return false;
-    Course * c = findCourseByCode(courseCoda);
+    if(!findStudentById(studentId)) return false;
+    Course * c = findCourseByCode(courseCode);
     if (!c) return false;
     //Ya inscrito
     if(findEnrollment(studentId, courseCode)) return false;

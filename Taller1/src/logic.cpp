@@ -3,8 +3,8 @@
 #include <iomanip>
 
 namespace Logic{
-    bool addGrade(Storage& st, int studentId, const std::strig& courseCode, float grade){
-        Enrrollment* e = st.findEnrollment(studenId, courseCode);
+    bool addGrade(Storage& st, int studentId, const std::string& courseCode, float grade){
+        Enrollment* e = st.findEnrollment(studentId, courseCode);
         if(!e)  return false;
         return e->addGrade(grade);
     }
@@ -29,7 +29,7 @@ namespace Logic{
     }
     void listCoursesOfStudent(Storage& st, int studentId){
         auto* s = st.findStudentById(studentId);
-        if(!s) {std::cout<< "Alumno no existe.\n" resurn; }
+        if(!s) {std::cout<< "Alumno no existe.\n"; return;}
         std::cout << "Cursos de [" << s->id << "] " << s->nombre << " " << s->apellido << ": \n";
         bool any = false;
         for(auto nd = st.enrollments.begin(); nd; nd = nd->next){
