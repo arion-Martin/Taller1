@@ -53,3 +53,18 @@ bool Storage::removeCourseByCode(const std::string& code){
     enrollments.remove_all([&](const Enrollment& e) { return iequals(e.key.courseCode, code);});
     return courses.remove_if([&](const Course& c) { return iequals(c.code, code);});
 }
+//----Inscripciones----
+Enrollement* Storage::findEnrollment(int studentId, const std::string& courseCode){
+    return enrollments.find_if([&](const Enrollment& e) { 
+        return e.key.studentId == studentId && iquals(e.key.courseCode, courseCode);});
+}
+int Storage::countEnrollendIncourse(const std::string& courseCode) const{
+    int cnt = 0;
+    for (auto nd = enrollments.begin(); nd; nd = nd ->next)
+        if(iequals(nd->data.key.coutseCode, courseCode)) ++cnt;
+    return cnt;
+}
+bool Storage::enroll(int studentId, const std::string& courseCode){
+    //Validaciones: alumno/cursos existen
+    
+}
