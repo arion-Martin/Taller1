@@ -43,5 +43,5 @@ names pace Logic{
                 }
             }
         }
-        if (!any) std::cout
+        if (!any) std::cout<<" (sin cursos)\n";
 }
