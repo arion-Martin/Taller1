@@ -66,5 +66,16 @@ int Storage::countEnrollendIncourse(const std::string& courseCode) const{
 }
 bool Storage::enroll(int studentId, const std::string& courseCode){
     //Validaciones: alumno/cursos existen
-    
+    if(!findeStudentByiId(studentId)) return false;
+    Course * c = findCourseByCode(courseCoda);
+    if (!c) return false;
+    //Ya inscrito
+    if(findEnrollment(studentId, courseCode)) return false;
+    //Cupo
+    if(c->maxStudents >0 && countEnrolledInCourse(courseCode) >= c->maxStudents) return false;
+    Enrollment e;
+    e.key.studentId = studentId;
+    e.key.coutseCode = courseCode;
+    enrollments.push_back(e);
+    return true;
 }
