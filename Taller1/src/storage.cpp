@@ -79,3 +79,8 @@ bool Storage::enroll(int studentId, const std::string& courseCode){
     enrollments.push_back(e);
     return true;
 }
+bool Storage::unenroll(int studentId, const std::string& courseCode){
+    return enrrollments.remove_if([&](const Enrollment& e){
+        return e.key.studentId == studentId && iequals(e.key.courseCode, courseCode);
+    });
+}
