@@ -42,5 +42,14 @@ bool Storage::addCourse(const Course& c){
     return true;
 }
 Course* Storage::findCourseByCode(const std::stting& code){
-    
+    return courses.find_if([&](const Course& c) {return iequals(c.code, code);});
+}
+Course* Storage::findCourseByName(const std::string& name){
+    return courses.find_if([&](const Course& c) { return contain_ci(c.name, name);});
+
+}
+bool Storage::removeCourseByCode(const std::string& code){
+    //borra inscripciones del curso
+    enrollments.remove_all([&](const Enrollment& e) { return iequals(e.key.courseCode, code);});
+    return courses.remove_if([&](const Course& c) { return iequals(c.code, code);});
 }
