@@ -67,7 +67,7 @@ namespace UI{
 
             if(op == 1){
                 Student s;
-                s.id = readInt("ID (entero positivo): ", 1, 1'000'000'000);
+                s.id = readInt("ID (entero positivo): ", 1, 1000000000);
                 s.nombre = readLine("Nombre: ");
                 s.apellido = readLine("Apellido: ");
                 s.carrera = readLine("Carrera: ");
@@ -76,7 +76,7 @@ namespace UI{
                 else std::cout << "No se pudo agregar (ID ya existe).\n";
             }
           else if (op == 2) {
-                int id = readInt("ID: ", 1, 1'000'000'000);
+                int id = readInt("ID: ", 1, 1000000000);
                 if (auto* s = st.findStudentById(id)) {
                     std::cout << "[" << s->id << "] " << s->nombre << " " << s->apellido
                         << " | " << s->carrera << " | Ingreso: " << s->fechaIngreso << "\n";
@@ -97,7 +97,7 @@ namespace UI{
                 if (!any) std::cout << "Sin coincidencias.\n";
             }
              else if (op == 4) {
-                int id = readInt("ID a eliminar: ", 1, 1'000'000'000);
+                int id = readInt("ID a eliminar: ", 1, 1000000000);
                 if (st.removeStudentById(id)) std::cout << "Eliminado.\n";
                 else std::cout << "No existe.\n";
             }
@@ -119,8 +119,8 @@ namespace UI{
                 c.code = readLine("Codigo (string unico): ");
                 c.name = readLine("Nombre: ");
                 c.professor = readLine("Profesor: ");
-                c.maxStudents = readInt("Cupo maximo (entero positivo): ", 1, 1'000'000'000);
-                c.credits = readInt("Creditos (entero positivo): ", 1, 1'000'000'000);
+                c.maxStudents = readInt("Cupo maximo (entero positivo): ", 1, 1000000000);
+                c.credits = readInt("Creditos (entero positivo): ", 1, 1000000000);
                 if (st.addCourse(c)) std::cout << "Curso agregado.\n";
                 else std::cout << "No se pudo agregar (codigo ya existe).\n";
             }
@@ -160,7 +160,7 @@ namespace UI{
                 << "0) Volver\n";
             int op = readInt("Opcion: ", 0, 2);
             if (op == 0) return;
-            int id = readInt("ID alumno: ", 1, 1'000'000'000);
+            int id = readInt("ID alumno: ", 1, 1000000000);
             std::string code = readLine("Codigo de curso: ");
             if (op == 1) {
                 if (st.enroll(id, code)) std::cout << "Inscrito.\n";
@@ -180,7 +180,7 @@ namespace UI{
                 << "0) Volver\n";
             int op = readInt("Opcion: ", 0, 1);
             if (op == 0) return;
-            int id = readInt("ID alumno: ", 1, 1'000'000'000);
+            int id = readInt("ID alumno: ", 1, 1000000000);
             std::string code = readLine("Codigo de curso: ");
             float grade = readFloat("Nota (1.0 a 7.0): ", 1.0f, 7.0f);
             if (Logic::addGrade(st, id, code, grade)) std::cout << "Nota registrada.\n";
@@ -204,11 +204,11 @@ namespace UI{
                 Logic::listStudentsByCareer(st, car);
             }
             else if (op == 2) {
-                int id = readInt("ID alumno: ", 1, 1'000'000'000);
+                int id = readInt("ID alumno: ", 1, 1000000000);
                 Logic::listCoursesOfStudent(st, id);
             }
             else if (op == 3) {
-                int id = readInt("ID alumno: ", 1, 1'000'000'000);
+                int id = readInt("ID alumno: ", 1, 1000000000);
                 auto code = readLine("Codigo de curso: ");
                 float avg;
                 if (Logic::averageOfStudentInCourse(st, id, code, avg))
@@ -216,7 +216,7 @@ namespace UI{
                 else std::cout << "No hay notas o no existe la inscripcion.\n";
             }
             else if (op == 4) {
-                int id = readInt("ID alumno: ", 1, 1'000'000'000);
+                int id = readInt("ID alumno: ", 1, 1000000000);
                 float avg;
                 if (Logic::overallAverageOfStudent(st, id, avg))
                     std::cout << "Promedio general: " << std::fixed << std::setprecision(2) << avg << "\n";
